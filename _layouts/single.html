@@ -43,8 +43,9 @@ layout: default
         {% endif %}
         
              
-        {% if page.citation and page.paperurl %}
-          <p>Recommended citation: {{ page.citation }} <a href="{{ page.paperurl }}"><u>{{ page.paperurl }}</u></a></p>
+        {% assign citation_url = page.journalurl | default: page.conferenceurl | default: page.preprinturl | default: page.biorxivurl | default: page.paperurl %}
+        {% if page.citation and citation_url %}
+          <p>Recommended citation: {{ page.citation }} <a href="{{ citation_url | escape }}"><u>{{ citation_url | escape }}</u></a></p>
         {% elsif page.citation %}
           <p>Recommended citation: {{ page.citation }} </p>
         {% endif %}
@@ -81,6 +82,12 @@ layout: default
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
+      {% if page.collection == 'publications' %}
+        <nav aria-label="Publication navigation">
+          <a href="{{ base_path }}/publications/"><span aria-hidden="true">&larr;</span> Back to the publication list</a>
+        </nav>
+      {% endif %}
+
       <footer class="page__meta">
         {% if site.data.ui-text[site.locale].meta_label %}
           <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
@@ -88,9 +95,6 @@ layout: default
         {% include page__taxonomy.html %}
       </footer>
 
-      {% if page.share %}{% include social-share.html %}{% endif %}
-
-      {% include post_pagination.html %}
     </div>
 
     {% if site.comments.provider and page.comments %}

@@ -5,7 +5,10 @@ permalink: /publication/IterativeLearning
 # excerpt: 'This paper is about the number 1. The number 2 is left for future work.'
 date: 2025-09-18
 venue: 'Advances in Neural Information Processing Systems'
-paperurl: 'https://arxiv.org/pdf/2501.18962'
+venue_short: 'NeurIPS'
+venue_type: conference
+conferenceurl: 'https://neurips.cc/virtual/2025/loc/san-diego/poster/117235'
+preprinturl: 'https://arxiv.org/pdf/2501.18962'
 figures:
   - /publications/IterativeLearning/Iterative.drawio.pdf
 citation: 'Yang, P., Feng, Y., Chen, Z., Wu, Y., & <b>Li, Z.</b> (2025). Spend Wisely: Maximizing Post-Training Gains in Iterative Synthetic Data Bootstrapping. in <i>Advances in Neural Information Processing Systems</i>, <b>38</b>.'

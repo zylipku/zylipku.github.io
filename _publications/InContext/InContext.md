@@ -4,8 +4,9 @@ collection: publications
 permalink: /publication/InContext
 # excerpt: 'This paper is about the number 1. The number 2 is left for future work.'
 date: 2026-04-25
-venue: 'arxiv'
-paperurl: 'https://arxiv.org/pdf/2604.23098'
+venue: 'arXiv'
+venue_short: 'arXiv'
+preprinturl: 'https://arxiv.org/pdf/2604.23098'
 figures:
   - /publications/InContext/Figure1a.png
 citation: 'Li, L., <b>Li, Z.</b>, Li, S., Zhan, K., Gao, H., Chen, C., & Yang, L. (2026). In-context modeling as a retrain-free paradigm for foundation models in computational science. arXiv preprint arXiv:2604.23098.'

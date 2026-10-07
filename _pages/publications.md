@@ -11,16 +11,26 @@ author_profile: true
 
 {% include base_path %}
 
-{% comment %}
-  Entries are grouped by `pub_type` (see _includes/publication-type.html):
-  arXiv / bioRxiv / ... venues land under "Preprints", everything else under
-  "Publications". Override per entry with `pubtype: preprint` or
-  `pubtype: publication` in its front matter. Add `collapsed=true` to an
-  include below to start that group closed.
-{% endcomment %}
+{% assign publication_items = site.publications | sort: "date" | reverse %}
 
-{% include publication-section.html type="publication" id="papers" title="Publications" description="Peer-reviewed journal and conference papers" %}
+<div class="pub-toolbar">
+  <p class="pub-toolbar__count">{{ publication_items.size }} papers</p>
+  <div class="pub-sort" hidden>
+    <label for="publication-sort">Sort by</label>
+    <select id="publication-sort" aria-controls="publication-list">
+      <option value="date-desc" selected>Date (newest first)</option>
+      <option value="published-first">Published first</option>
+    </select>
+  </div>
+</div>
+<p id="publication-sort-status" class="visually-hidden" role="status"></p>
 
-{% include publication-section.html type="preprint" id="preprints" title="Preprints" description="Manuscripts on arXiv or under review" %}
+<div class="pub-list" id="publication-list">
+  {% for post in publication_items %}
+    {% include publication-card.html %}
+  {% endfor %}
+</div>
+
+<script src="{{ base_path }}/assets/js/publications-sort.js" defer></script>
 
 {% include pdfjs-render.html %}

@@ -16,6 +16,38 @@ I think I've got things running smoothly and fixed some major bugs, but feel fre
 
 See more info at https://academicpages.github.io/
 
+## Publication links
+
+All papers appear in one list, sorted by date (newest first) by default. The **Sort by** selector also offers **Published first**, which places published papers before preprints while keeping descending date order within each group. Publication status follows `_includes/publication-type.html` and can be overridden with `pubtype: publication` or `pubtype: preprint`. Without JavaScript, the date-sorted list remains available.
+
+Publication rows place the year and abbreviated venue side by side (year first), with links on the left, the title and authors in the middle, and the first available figure on the right. The left column is vertically centered, and thumbnails are limited to 88px high to keep illustrated rows compact. On narrow screens the columns wrap. The author line uses an optional `authors` field, or the author portion of the existing APA-style `citation`; the full citation and all figures remain on the detail page.
+
+Declare the venue's full name and abbreviation in each paper's front matter. The badge displays `venue_short`, with the full `venue` shown on hover. If `venue_short` is omitted, the badge displays the full name. Detail pages keep the full name.
+
+```yaml
+venue: 'Journal of Computational Physics'
+venue_short: 'JCP'
+venue_type: journal
+```
+
+Other examples are `Science Advances` / `Sci. Adv.`, `Advances in Neural Information Processing Systems` / `NeurIPS`, and `arXiv` / `arXiv`.
+
+arXiv badges use gray. Set `venue_type: journal` for red journal badges or `venue_type: conference` for blue conference badges. This distinguishes conference papers even when only their preprint link is available. If omitted, published papers with `conferenceurl` use the conference color; other published papers use the journal color. All links below the badges use the site's default link color.
+
+Links display **Journal** for `journalurl` and **Conference** for `conferenceurl`, followed by the preprint link. Preprint links use **arXiv**, **bioRxiv**, or **medRxiv** for those services, and **Preprint** otherwise. Add the available URLs to a publication's YAML front matter:
+
+```yaml
+journalurl: 'https://doi.org/your-paper-doi'
+preprinturl: 'https://arxiv.org/abs/your-preprint-id'
+biorxivurl: 'https://www.biorxiv.org/content/your-preprint-doi'
+```
+
+For conference papers, use `conferenceurl` instead of `journalurl`. If both fields are provided, both links are shown. Links with no URL are hidden. The title and thumbnail link to the publication's detail page, which includes the abstract.
+
+The optional `biorxivurl` adds a separate **bioRxiv** link, so arXiv and bioRxiv versions can appear together. A bioRxiv URL in `preprinturl` is still supported; if it exactly matches `biorxivurl`, the link is shown only once.
+
+Existing `paperurl` values remain supported: preprint entries and arXiv, bioRxiv, medRxiv, or SSRN URLs supply the **Preprint** link; other URLs supply **Journal** when neither `journalurl` nor `conferenceurl` is set. Use `conferenceurl` explicitly for conference links. Explicit URL fields take precedence over these fallbacks.
+
 ## To run locally (not on GitHub Pages, to serve on your own computer)
 
 1. Clone the repository and made updates as detailed above

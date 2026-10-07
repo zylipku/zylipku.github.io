@@ -6,7 +6,8 @@ permalink: /publication/PDENet_pp
 date: 2023-07-26
 # venue: 'Journal 1'
 venue: 'arXiv'
-paperurl: 'https://arxiv.org/pdf/2307.14395.pdf'
+venue_short: 'arXiv'
+preprinturl: 'https://arxiv.org/pdf/2307.14395.pdf'
 figures:
   - /publications/PDENet_pp/architecture.jpg
 citation: 'Huang, X., <b>Li, Z.</b>, Liu, H., Wang, Z., Zhou, H., Dong, B., & Hua, B. (2023). Learning to simulate partially known spatio-temporal dynamics with trainable difference operators. arXiv preprint arXiv:2307.14395.'

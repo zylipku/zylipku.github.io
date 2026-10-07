@@ -2,27 +2,100 @@
 {% include publication-type.html %}
 
 {% assign venue_lower = post.venue | default: "" | downcase %}
+{% assign declared_venue_type = post.venue_type | default: "" | downcase | strip %}
 {% if venue_lower contains "biorxiv" %}
   {% assign venue_type = "arxiv" %}
-  {% assign venue_label = "bioRxiv" %}
 {% elsif venue_lower contains "medrxiv" %}
   {% assign venue_type = "arxiv" %}
-  {% assign venue_label = "medRxiv" %}
 {% elsif venue_lower contains "arxiv" %}
   {% assign venue_type = "arxiv" %}
-  {% assign venue_label = "arXiv" %}
 {% elsif pub_type == "preprint" %}
   {% assign venue_type = "preprint" %}
-  {% assign venue_label = post.venue | default: "Preprint" %}
+{% elsif declared_venue_type == "conference" %}
+  {% assign venue_type = "conference" %}
+{% elsif declared_venue_type == "journal" %}
+  {% assign venue_type = "journal" %}
+{% elsif post.conferenceurl and post.conferenceurl != "" %}
+  {% assign venue_type = "conference" %}
 {% else %}
   {% assign venue_type = "journal" %}
-  {% assign venue_label = post.venue %}
 {% endif %}
+{% assign venue_name = post.venue | default: "Preprint" | strip %}
+{% assign venue_label = post.venue_short | default: "" | strip | default: venue_name %}
 
 <article class="pub-card pub-card--{{ pub_type }}{% unless post.figures and post.figures.size > 0 %} pub-card--no-media{% endunless %}" data-pub-type="{{ pub_type }}" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="pub-card__sidebar">
+    <div class="pub-card__meta">
+      <span class="pub-card__date">{{ post.date | default: "1900-01-01" | date: "%Y" }}</span>
+      <span class="pub-badge pub-badge--{{ venue_type }}" title="{{ venue_name | escape }}">{{ venue_label | escape }}</span>
+    </div>
+
+    <div class="pub-card__links">
+      {% assign journal_url = post.journalurl | default: "" | strip %}
+      {% assign conference_url = post.conferenceurl | default: "" | strip %}
+      {% assign preprint_url = post.preprinturl | default: "" | strip %}
+      {% assign biorxiv_url = post.biorxivurl | default: "" | strip %}
+      {% assign paper_url = post.paperurl | default: "" | strip %}
+      {% if paper_url != "" %}
+        {% assign paper_url_lower = paper_url | downcase %}
+        {% if pub_type == "preprint" or paper_url_lower contains "arxiv.org/" or paper_url_lower contains "biorxiv.org/" or paper_url_lower contains "medrxiv.org/" or paper_url_lower contains "ssrn.com/" %}
+          {% if preprint_url == "" %}{% assign preprint_url = paper_url %}{% endif %}
+        {% elsif journal_url == "" and conference_url == "" %}
+          {% assign journal_url = paper_url %}
+        {% endif %}
+      {% endif %}
+      {% if journal_url != "" %}
+        <a class="pub-card__link pub-card__link--journal" href="{{ journal_url | escape }}" target="_blank" rel="noopener">
+          <i class="fa fa-external-link" aria-hidden="true"></i> Journal
+        </a>
+      {% endif %}
+      {% if conference_url != "" %}
+        <a class="pub-card__link pub-card__link--conference" href="{{ conference_url | escape }}" target="_blank" rel="noopener">
+          <i class="fa fa-external-link" aria-hidden="true"></i> Conference
+        </a>
+      {% endif %}
+      {% if preprint_url != "" and preprint_url != biorxiv_url %}
+        {% assign preprint_label = "Preprint" %}
+        {% assign preprint_url_lower = preprint_url | downcase %}
+        {% if preprint_url_lower contains "arxiv.org/" %}
+          {% assign preprint_label = "arXiv" %}
+        {% elsif preprint_url_lower contains "biorxiv.org/" %}
+          {% assign preprint_label = "bioRxiv" %}
+        {% elsif preprint_url_lower contains "medrxiv.org/" %}
+          {% assign preprint_label = "medRxiv" %}
+        {% endif %}
+        <a class="pub-card__link" href="{{ preprint_url | escape }}" target="_blank" rel="noopener">
+          <i class="fa fa-file-pdf-o" aria-hidden="true"></i> {{ preprint_label }}
+        </a>
+      {% endif %}
+      {% if biorxiv_url != "" %}
+        <a class="pub-card__link" href="{{ biorxiv_url | escape }}" target="_blank" rel="noopener">
+          <i class="fa fa-file-pdf-o" aria-hidden="true"></i> bioRxiv
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="pub-card__body">
+    <h3 class="pub-card__title" itemprop="headline">
+      <a href="{{ post.url | prepend: base_path }}" rel="permalink">
+        {{ post.title | markdownify | remove: "<p>" | remove: "</p>" }}
+      </a>
+    </h3>
+
+    {% comment %}Use an explicit author line when supplied, otherwise extract it from the APA-style citation.{% endcomment %}
+    {% assign author_line = post.authors %}
+    {% unless author_line %}
+      {% assign author_line = post.citation | split: " (" | first %}
+    {% endunless %}
+    {% if author_line %}
+      <p class="pub-card__authors">{{ author_line }}</p>
+    {% endif %}
+  </div>
+
   {% if post.figures and post.figures.size > 0 %}
-    <div class="pub-card__media pub-card__media--{{ post.figures.size }}">
-      {% for fig in post.figures %}
+    <div class="pub-card__media">
+      {% for fig in post.figures limit: 1 %}
         {% if fig contains "://" %}
           {% assign fig_url = fig %}
         {% else %}
@@ -39,32 +112,4 @@
       {% endfor %}
     </div>
   {% endif %}
-
-  <div class="pub-card__body">
-    <div class="pub-card__meta">
-      <span class="pub-badge pub-badge--{{ venue_type }}">{{ venue_label }}</span>
-      <span class="pub-card__date">{{ post.date | default: "1900-01-01" | date: "%Y" }}</span>
-    </div>
-
-    <h3 class="pub-card__title" itemprop="headline">
-      <a href="{{ post.url | prepend: base_path }}" rel="permalink">
-        {{ post.title | markdownify | remove: "<p>" | remove: "</p>" }}
-      </a>
-    </h3>
-
-    {% if post.citation %}
-      <p class="pub-card__citation">{{ post.citation }}</p>
-    {% endif %}
-
-    <div class="pub-card__links">
-      {% if post.paperurl %}
-        <a class="pub-card__link" href="{{ post.paperurl }}" target="_blank" rel="noopener">
-          <i class="fa fa-file-pdf-o" aria-hidden="true"></i> Paper
-        </a>
-      {% endif %}
-      <a class="pub-card__link" href="{{ post.url | prepend: base_path }}">
-        <i class="fa fa-info-circle" aria-hidden="true"></i> Abstract
-      </a>
-    </div>
-  </div>
 </article>

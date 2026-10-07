@@ -4,10 +4,11 @@ collection: publications
 permalink: /publication/HilbertEPR
 # excerpt: 'This paper is about the number 1. The number 2 is left for future work.'
 date: 2026-10-07
-venue: 'arxiv'
-paperurl: 'https://arxiv.org/pdf/2610.08614'
-figures:
-  - /publications/EnCF/encf.png
+venue: 'arXiv'
+venue_short: 'arXiv'
+preprinturl: 'https://arxiv.org/pdf/2610.08614'
+# figures:
+#   - /publications/EnCF/encf.png
 citation: '<b>Li, Z.</b>, Zhao, Y., & Zhu, A. (2026). Entropy Production for Stationary Diffusions on Hilbert Spaces. arXiv preprint arXiv:2610.08614.'
 # citation: 'Your Name, You. (2009). &quot;Paper Title Number 1.&quot; <i>Journal 1</i>. 1(1).'
 ---

@@ -4,8 +4,9 @@ collection: publications
 permalink: /publication/Meso_SpecOnsNet
 # excerpt: 'This paper is about the number 1. The number 2 is left for future work.'
 date: 2026-05-15
-venue: 'arxiv'
-paperurl: 'https://arxiv.org/pdf/2605.16211'
+venue: 'arXiv'
+venue_short: 'arXiv'
+preprinturl: 'https://arxiv.org/pdf/2605.16211'
 figures:
   - /publications/Meso_SpecOnsNet/Intro.pdf
 citation: '<b>Li, Z.</b>, Zhu, A., & Li. Q. (2026). Hypothesis-driven construction of mesoscopic dynamics. arXiv preprint arXiv:2605.16211.'

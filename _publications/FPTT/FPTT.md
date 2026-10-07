@@ -5,7 +5,10 @@ permalink: /publication/FPTT
 # excerpt: 'This paper is about the number 1. The number 2 is left for future work.'
 date: 2026-09-02
 venue: 'Science Advances'
-paperurl: 'https://www.science.org/doi/abs/10.1126/sciadv.aef9406'
+venue_short: 'Sci. Adv.'
+venue_type: journal
+journalurl: 'https://www.science.org/doi/abs/10.1126/sciadv.aef9406'
+biorxivurl: 'https://www.biorxiv.org/content/10.1101/2025.09.08.675004v1'
 # figures:
 #   - /publications/InContext/Figure1a.png
 citation: 'Wang, R., Jiang, J., <b>Li, Z.</b>, Liu, T., Wang, Y., Xie, M., & Piatkevich, K. D. (2026). Fluorescent protein ticker tape (FPTT): Multiplexed recording of transcriptional dynamics in living cells and in vivo. Science Advances 12, eaef9406'

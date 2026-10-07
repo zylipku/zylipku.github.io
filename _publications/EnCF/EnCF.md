@@ -4,8 +4,9 @@ collection: publications
 permalink: /publication/EnCF
 # excerpt: 'This paper is about the number 1. The number 2 is left for future work.'
 date: 2026-07-14
-venue: 'arxiv'
-paperurl: 'https://arxiv.org/pdf/2607.12975'
+venue: 'arXiv'
+venue_short: 'arXiv'
+preprinturl: 'https://arxiv.org/pdf/2607.12975'
 figures:
   - /publications/EnCF/encf.png
 citation: '<b>Li, Z.</b>, Zhao, Y., & Li, M. (2026). Ensemble Controlled-Flow Filtering for Implicit Data Assimilation. arXiv preprint arXiv:2607.12975.'

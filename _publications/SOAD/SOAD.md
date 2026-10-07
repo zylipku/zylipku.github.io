@@ -6,7 +6,10 @@ permalink: /publication/SOAD
 date: 2025-07-15
 # venue: 'Journal 1'
 venue: 'Journal of Computational Physics'
-paperurl: 'https://doi.org/10.1016/j.jcp.2025.114240'
+venue_short: 'JCP'
+venue_type: journal
+journalurl: 'https://doi.org/10.1016/j.jcp.2025.114240'
+preprinturl: 'https://arxiv.org/abs/2407.21314'
 figures:
   - /publications/SOAD/SOADarchitecture.pdf
 citation: '<b>Li, Z.</b>, Dong, B., & Zhang, P. (2025). State-observation augmented diffusion model for nonlinear assimilation with unknown dynamics. <i>Journal of Computational Physics</i>, page 114240.'
