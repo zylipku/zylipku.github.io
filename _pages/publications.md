@@ -5,8 +5,8 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if author.googlescholar %}
-  You can also find my articles on <u><a href="{{author.googlescholar}}">my Google Scholar profile</a>.</u>
+{% if site.author.googlescholar %}
+  You can also find my articles on <u><a href="{{ site.author.googlescholar }}">my Google Scholar profile</a>.</u>
 {% endif %}
 
 {% include base_path %}
@@ -33,4 +33,7 @@ author_profile: true
 
 <script src="{{ base_path }}/assets/js/publications-sort.js" defer></script>
 
-{% include pdfjs-render.html %}
+{% comment %}Load pdf.js only when some figure is a PDF (PNG/JPG thumbnails are much lighter).{% endcomment %}
+{% assign needs_pdfjs = false %}
+{% for post in publication_items %}{% for fig in post.figures limit: 1 %}{% assign fig_lower = fig | downcase %}{% if fig_lower contains ".pdf" %}{% assign needs_pdfjs = true %}{% endif %}{% endfor %}{% endfor %}
+{% if needs_pdfjs %}{% include pdfjs-render.html %}{% endif %}
