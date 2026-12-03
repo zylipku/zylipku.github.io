@@ -15,6 +15,13 @@
     };
   });
 
+  // Divider shown between published and unpublished papers in "published first" mode.
+  var divider = document.createElement("div");
+  divider.className = "pub-divider";
+  divider.setAttribute("role", "separator");
+  divider.setAttribute("aria-label", "Preprints and working papers");
+  divider.innerHTML = '<span class="pub-divider__label">Preprints</span>';
+
   select.value = "date-desc";
   select.parentNode.hidden = false;
 
@@ -28,8 +35,13 @@
     });
 
     // Move existing nodes so links and rendered PDF thumbnails stay intact.
+    if (divider.parentNode) divider.parentNode.removeChild(divider);
     var fragment = document.createDocumentFragment();
-    sorted.forEach(function (card) {
+    sorted.forEach(function (card, i) {
+      // Only separate when both groups exist (i > 0 means a published card precedes).
+      if (publishedFirst && i > 0 && !card.published && sorted[i - 1].published) {
+        fragment.appendChild(divider);
+      }
       fragment.appendChild(card.element);
     });
     list.appendChild(fragment);
