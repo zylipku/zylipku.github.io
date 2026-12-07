@@ -46,12 +46,12 @@
       {% endif %}
       {% if journal_url != "" %}
         <a class="pub-card__link pub-card__link--journal" href="{{ journal_url | escape }}" target="_blank" rel="noopener">
-          Journal
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>Journal
         </a>
       {% endif %}
       {% if conference_url != "" %}
         <a class="pub-card__link pub-card__link--conference" href="{{ conference_url | escape }}" target="_blank" rel="noopener">
-          Conference
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>Conference
         </a>
       {% endif %}
       {% if preprint_url != "" and preprint_url != biorxiv_url %}
@@ -65,12 +65,12 @@
           {% assign preprint_label = "medRxiv" %}
         {% endif %}
         <a class="pub-card__link" href="{{ preprint_url | escape }}" target="_blank" rel="noopener">
-          {{ preprint_label }}
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>{{ preprint_label }}
         </a>
       {% endif %}
       {% if biorxiv_url != "" %}
         <a class="pub-card__link" href="{{ biorxiv_url | escape }}" target="_blank" rel="noopener">
-          bioRxiv
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>bioRxiv
         </a>
       {% endif %}
     </div>
