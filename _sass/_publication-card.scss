@@ -272,8 +272,11 @@
     outline-offset: 3px;
   }
 
+  /* Icons sit flush against the label: the gap comes from the margin rather
+     than a literal space, so the link underline starts at the text. */
   i {
-    margin-right: 0.25em;
+    margin-right: 0.35em;
+    font-size: 0.9em;
   }
 }
 
