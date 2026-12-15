@@ -151,10 +151,7 @@ exclude:
   - tmp
   - vendor
   - README.md
-  - CHANGELOG.md
-  - CONTRIBUTING.md
   - bundle_patch.rb
-  - markdown_generator
   - "*.backup"
 keep_files:
   - .git
