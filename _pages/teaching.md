@@ -2,6 +2,7 @@
 layout: archive
 title: "Teaching"
 permalink: /teaching/
+description: "Teaching by Zhuoyuan Li at Peking University: exercise classes for Advanced Algebra and Advanced Mathematics, with lecture notes."
 author_profile: true
 ---
 

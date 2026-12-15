@@ -90,10 +90,10 @@ $xing-color                 : #006567;
 
 
 /* links */
-$link-color                 : $info-color;
+$link-color                 : #1b7690; // darker shade of $info-color: 5.2:1 on white (WCAG AA needs 4.5:1)
 $link-color-hover           : mix(#000, $link-color, 25%);
 $link-color-visited         : mix(#fff, $link-color, 25%);
-$masthead-link-color        : $primary-color;
+$masthead-link-color        : mix(#000, $primary-color, 10%); // 4.7:1 on white
 $masthead-link-color-hover  : mix(#000, $primary-color, 25%);
 
 

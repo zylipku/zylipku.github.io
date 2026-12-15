@@ -15,6 +15,40 @@
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
 
+{% comment %}
+  Theme: use the visitor's saved choice, otherwise follow the system setting. This runs before the
+  stylesheet so the page never flashes in the wrong theme. Keep it free of // comments: the HTML
+  compressor joins the lines.
+{% endcomment %}
+<script>
+  (function () {
+    var root = document.documentElement;
+    var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    var saved = function () {
+      try { var value = localStorage.getItem("theme"); return value === "dark" || value === "light" ? value : null; } catch (error) { return null; }
+    };
+    var system = function () { return media && media.matches ? "dark" : "light"; };
+    var apply = function (theme) {
+      root.setAttribute("data-theme", theme);
+      var buttons = document.querySelectorAll("[data-theme-toggle]");
+      for (var i = 0; i < buttons.length; i += 1) { buttons[i].setAttribute("aria-pressed", theme === "dark" ? "true" : "false"); }
+    };
+    apply(saved() || system());
+    document.addEventListener("DOMContentLoaded", function () { apply(saved() || system()); });
+    document.addEventListener("click", function (event) {
+      var button = event.target && event.target.closest ? event.target.closest("[data-theme-toggle]") : null;
+      if (!button) { return; }
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try {
+        if (next === system()) { localStorage.removeItem("theme"); } else { localStorage.setItem("theme", next); }
+      } catch (error) {}
+      apply(next);
+    });
+    var follow = function () { if (!saved()) { apply(system()); } };
+    if (media && media.addEventListener) { media.addEventListener("change", follow); } else if (media && media.addListener) { media.addListener(follow); }
+  })();
+</script>
+
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
 

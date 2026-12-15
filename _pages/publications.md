@@ -2,6 +2,7 @@
 layout: archive
 title: "Publications"
 permalink: /publications/
+description: "Journal articles, conference papers and preprints by Zhuoyuan Li on machine learning for scientific computing, data assimilation and multiscale modeling."
 author_profile: true
 ---
 

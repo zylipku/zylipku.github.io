@@ -14,7 +14,7 @@
 
 .pub-toolbar__count {
   margin: 0;
-  color: mix(#fff, $text-color, 25%);
+  color: mix(#000, $gray, 10%);
 }
 
 .pub-sort {
@@ -69,7 +69,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: mix(#fff, $text-color, 40%);
+  color: mix(#000, $gray, 15%);
   background: mix(#fff, $border-color, 55%);
   border-top: 1px solid $border-color;
   border-bottom: 1px solid $border-color;
@@ -181,7 +181,7 @@
   flex-shrink: 0;
   font-family: $sans-serif-narrow;
   font-size: $type-size-6;
-  color: mix(#fff, $text-color, 35%);
+  color: mix(#000, $gray, 10%);
 }
 
 .pub-badge {
@@ -326,3 +326,82 @@
   }
 }
 
+
+/* Detail-page citation and BibTeX
+   ========================================================================== */
+
+.pub-cite {
+  clear: both; /* the page content above it is floated */
+  margin: 2em 0 1.5em;
+  padding-top: 1.25em;
+  border-top: 1px solid $border-color;
+}
+
+.pub-cite__text {
+  margin: 0 0 1em;
+  font-size: 0.875em;
+  overflow-wrap: anywhere; /* long DOI and arXiv links wrap instead of overflowing */
+}
+
+.pub-bibtex {
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  overflow: hidden;
+}
+
+.pub-bibtex__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.35em 0.5em 0.35em 1em;
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+  background: mix(#fff, $border-color, 55%);
+  border-bottom: 1px solid $border-color;
+}
+
+.pub-bibtex__label {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pub-bibtex__copy {
+  margin: 0;
+  padding: 0.25em 0.9em;
+  font: inherit;
+  font-weight: 600;
+  color: $text-color;
+  background: #fff;
+  border: 1px solid mix(#000, $border-color, 15%);
+  border-radius: $border-radius;
+  cursor: pointer;
+
+  &:hover {
+    background: mix(#fff, $border-color, 30%);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $link-color;
+    outline-offset: 2px;
+  }
+
+  /* Copying needs JavaScript; without it the entry can still be selected by hand. */
+  .no-js & {
+    display: none;
+  }
+}
+
+.pub-bibtex__code {
+  margin: 0;
+  padding: 0.9em 1em;
+  font-size: $type-size-6;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: $code-background-color;
+
+  code {
+    font-size: inherit;
+  }
+}
