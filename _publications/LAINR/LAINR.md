@@ -10,7 +10,7 @@ journalurl: 'https://doi.org/10.1016/j.jcp.2024.112953'
 preprinturl: 'https://arxiv.org/abs/2309.09574'
 figures:
   - /publications/LAINR/SINR.png
-citation: '<b>Li, Z.</b>, Dong, B., & Zhang, P. (2024). Latent assimilation with implicit neural representations for unknown dynamics. <i>Journal of Computational Physics</i>, page 112953.'
+citation: '<b>Li, Z.</b>, Dong, B., & Zhang, P. (2024). Latent assimilation with implicit neural representations for unknown dynamics. <i>Journal of Computational Physics</i>, 506, 112953.'
 ---
 
 Data assimilation is crucial in a wide range of applications, but it often faces challenges such as high computational costs due to data dimensionality and incomplete understanding of underlying mechanisms. To address these challenges, this study presents a novel assimilation framework, termed Latent Assimilation with Implicit Neural Representations (LAINR). By introducing Spherical Implicit Neural Representations (SINR) along with a data-driven uncertainty estimator of the trained neural networks, LAINR enhances efficiency in assimilation process. Experimental results indicate that LAINR holds certain advantage over existing methods based on AutoEncoders, both in terms of accuracy and efficiency.

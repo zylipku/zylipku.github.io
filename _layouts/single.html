@@ -37,19 +37,14 @@ layout: default
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.venue and page.date %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+          {% comment %}Preprints are "available on" a server; only peer-reviewed papers are "published in" a venue.{% endcomment %}
+          {% assign post = page %}
+          {% include publication-type.html %}
+          <p>{% if pub_type == "preprint" %}Available on{% else %}Published in{% endif %} <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}
-        
-             
-        {% assign citation_url = page.journalurl | default: page.conferenceurl | default: page.preprinturl | default: page.biorxivurl | default: page.paperurl %}
-        {% if page.citation and citation_url %}
-          <p>Recommended citation: {{ page.citation }} <a href="{{ citation_url | escape }}"><u>{{ citation_url | escape }}</u></a></p>
-        {% elsif page.citation %}
-          <p>Recommended citation: {{ page.citation }} </p>
-        {% endif %}
-    
+
         </header>
       {% endunless %}
 
@@ -81,6 +76,26 @@ layout: default
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
+
+      {% comment %}How to cite: the formatted citation, then a BibTeX entry (optional `bibtex` front matter) with a copy button.{% endcomment %}
+      {% if page.citation or page.bibtex %}
+        <section class="pub-cite" aria-label="Citation">
+          {% if page.citation %}
+            {% assign citation_url = page.journalurl | default: page.conferenceurl | default: page.preprinturl | default: page.biorxivurl | default: page.paperurl %}
+            <p class="pub-cite__text">Recommended citation: {{ page.citation }}{% if citation_url %} <a href="{{ citation_url | escape }}">{{ citation_url | escape }}</a>{% endif %}</p>
+          {% endif %}
+          {% if page.bibtex %}
+            <div class="pub-bibtex">
+              <div class="pub-bibtex__bar">
+                <span class="pub-bibtex__label">BibTeX</span>
+                <button type="button" class="pub-bibtex__copy" data-copy-target="pub-bibtex-code" data-copied-label="Copied">Copy</button>
+              </div>
+              <pre class="pub-bibtex__code"><code id="pub-bibtex-code">{{ page.bibtex | strip | escape }}</code></pre>
+            </div>
+            <script src="{{ base_path }}/assets/js/bibtex-copy.js" defer></script>
+          {% endif %}
+        </section>
+      {% endif %}
 
       {% if page.collection == 'publications' %}
         <nav aria-label="Publication navigation">
