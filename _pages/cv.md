@@ -2,6 +2,7 @@
 layout: archive
 title: "CV"
 permalink: /cv/
+description: "Curriculum vitae of Zhuoyuan Li, Research Fellow at the National University of Singapore: education, work experience and a PDF version."
 author_profile: true
 redirect_from:
   - /resume
