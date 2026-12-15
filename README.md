@@ -50,6 +50,10 @@ bibtex: |
   }
 ```
 
+## Dark mode
+
+The site follows the visitor's system setting, and the sun/moon button in the masthead switches between light and dark. A manual choice is remembered in the browser's `localStorage`; choosing the same theme as the system goes back to following the system. The script that picks the theme is in `_includes/head.html`, and the dark colors are in `_sass/_dark.scss`.
+
 ## To run locally (not on GitHub Pages, to serve on your own computer)
 
 1. Clone the repository

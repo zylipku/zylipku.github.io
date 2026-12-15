@@ -1,0 +1,393 @@
+/* ==========================================================================
+   DARK THEME
+   ========================================================================== */
+
+/*
+   The script in _includes/head.html sets data-theme="dark" or "light" on <html>:
+   the visitor's saved choice if there is one, otherwise the system preference.
+   The rules below repaint the components this site uses; the light theme stays
+   the default everywhere else, including print.
+   ========================================================================== */
+
+$dark-background            : #15191c;
+$dark-surface               : #1b2024; // cards, code, dropdowns
+$dark-surface-raised        : #242a2f; // bars, table heads, hover
+$dark-border                : #2e353b;
+$dark-border-strong         : #3d454d;
+$dark-text                  : #d4d8dc; // 12:1 on the background
+$dark-text-muted            : #9aa3ab; // 6.9:1 on the background
+$dark-link                  : #6bbdd6; // lighter shade of $info-color, 8:1 on the background
+$dark-link-hover            : #a5d8e8;
+
+@media screen {
+  /* Links. :where() keeps these as weak as the base `a` rule, so components
+     that set their own link color (footer, sidebar, titles) still win. */
+  :where(html[data-theme="dark"]) a {
+    color: $dark-link;
+  }
+
+  :where(html[data-theme="dark"]) a:hover {
+    color: $dark-link-hover;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark; // native form controls and scrollbars follow
+    background-color: $dark-background;
+
+    body {
+      color: $dark-text;
+    }
+
+    ::-moz-selection {
+      color: #fff;
+      background: #2f6f85;
+    }
+
+    ::selection {
+      color: #fff;
+      background: #2f6f85;
+    }
+
+    /*
+       Base elements
+       ====================================================================== */
+
+    u,
+    ins {
+      border-bottom-color: $dark-text;
+    }
+
+    abbr[title],
+    abbr[data-original-title] {
+      border-bottom-color: $dark-text;
+    }
+
+    blockquote {
+      border-left-color: $dark-border-strong;
+    }
+
+    hr {
+      border-top-color: $dark-border;
+    }
+
+    figcaption {
+      color: $dark-text-muted;
+
+      a {
+        border-bottom-color: $dark-border-strong;
+
+        &:hover {
+          color: #fff;
+          border-bottom-color: #fff;
+        }
+      }
+    }
+
+    p > code,
+    a > code,
+    li > code,
+    figcaption > code,
+    td > code {
+      background: $dark-surface;
+      border-color: $dark-border;
+      box-shadow: none;
+    }
+
+    div.highlighter-rouge,
+    figure.highlight {
+      background-color: $dark-surface;
+      border-color: $dark-border;
+      box-shadow: none;
+
+      &:before {
+        background-color: $dark-surface-raised;
+      }
+    }
+
+    table {
+      border-color: $dark-border-strong;
+    }
+
+    thead {
+      background-color: $dark-surface-raised;
+      border-bottom-color: $dark-border-strong;
+    }
+
+    th,
+    td {
+      border-color: $dark-border-strong;
+    }
+
+    input,
+    textarea,
+    select {
+      color: $dark-text;
+      background-color: $dark-surface;
+      border-color: $dark-border-strong;
+      box-shadow: none;
+    }
+
+    label,
+    form legend {
+      color: $dark-text;
+    }
+
+    .notice,
+    .notice--primary,
+    .notice--info,
+    .notice--warning,
+    .notice--success,
+    .notice--danger {
+      background-color: $dark-surface;
+
+      code {
+        background-color: $dark-surface-raised;
+      }
+    }
+
+    .notice a,
+    .notice--primary a {
+      color: $dark-link;
+
+      &:hover {
+        color: $dark-link-hover;
+      }
+    }
+
+    .btn--inverse {
+      background-color: transparent;
+    }
+
+    /*
+       Masthead and navigation
+       ====================================================================== */
+
+    .masthead {
+      border-bottom-color: $dark-border;
+    }
+
+    .greedy-nav {
+      background: $dark-background;
+
+      a {
+        color: $dark-text-muted;
+
+        &:hover {
+          color: $dark-text;
+        }
+      }
+
+      button {
+        background-color: $dark-border-strong;
+      }
+
+      .visible-links a:before {
+        background: $dark-border-strong;
+      }
+
+      .hidden-links {
+        background: $dark-surface;
+        border-color: $dark-border;
+        box-shadow: 0 0 10px rgba(#000, 0.5);
+
+        a:hover {
+          color: $dark-text;
+          background: $dark-surface-raised;
+        }
+
+        &:before {
+          border-color: $dark-border transparent;
+        }
+
+        &:after {
+          border-color: $dark-surface transparent;
+        }
+
+        li {
+          border-bottom-color: $dark-border;
+        }
+      }
+    }
+
+    .theme-toggle {
+      color: $dark-text-muted;
+
+      &:hover {
+        color: $dark-text;
+        background: $dark-surface-raised;
+      }
+
+      &:focus-visible {
+        outline-color: $dark-link;
+      }
+    }
+
+    /*
+       Sidebar, page and footer
+       ====================================================================== */
+
+    .author__avatar img {
+      border-color: $dark-border;
+    }
+
+    /* Black and near-black icons would vanish; brand-colored ones keep their color. */
+    .social-icons {
+      .fa,
+      .fa-github,
+      .fa-github-alt,
+      .fa-github-square {
+        color: inherit;
+      }
+
+      .fa-rss,
+      .fa-rss-square {
+        color: #fa9b39; // same orange as the light theme; the reset above would drop it
+      }
+    }
+
+    .page__content h2,
+    .archive__subtitle {
+      border-bottom-color: $dark-border;
+    }
+
+    .archive__subtitle,
+    .page__meta,
+    .comment__date,
+    .footnote,
+    .footnotes,
+    a.reversefootnote {
+      color: $dark-text-muted;
+    }
+
+    .page__footer {
+      color: $dark-text-muted;
+      background-color: #101315;
+      border-top-color: $dark-border;
+
+      .fas,
+      .fab,
+      .far,
+      .fal {
+        color: $dark-text-muted;
+      }
+    }
+
+    /*
+       Publication list and detail pages
+       ====================================================================== */
+
+    .pub-toolbar__count,
+    .pub-card__date {
+      color: $dark-text-muted;
+    }
+
+    .pub-sort select {
+      color: $dark-text;
+      background-color: $dark-surface;
+      border-color: $dark-border-strong;
+
+      &:focus-visible {
+        outline-color: $dark-link;
+      }
+    }
+
+    .pub-list {
+      border-color: $dark-border;
+    }
+
+    .pub-divider {
+      color: $dark-text-muted;
+      background: $dark-surface-raised;
+      border-color: $dark-border;
+    }
+
+    .pub-card {
+      background: $dark-surface;
+      border-bottom-color: $dark-border;
+    }
+
+    .pub-card__meta,
+    .pub-card__authors {
+      color: $dark-text;
+    }
+
+    .pub-card__title a {
+      color: #e6e9ec;
+    }
+
+    .pub-card__link {
+      color: $dark-link;
+
+      &:hover {
+        color: $dark-link-hover;
+      }
+
+      &:focus-visible {
+        outline-color: $dark-link;
+      }
+    }
+
+    .pub-badge {
+      &--arxiv {
+        background: #2a3036;
+        color: #c5cbd1;
+        border-color: #414a52;
+      }
+
+      &--journal {
+        background: #3a1c1c;
+        color: #ffa198;
+        border-color: #6e2c2c;
+      }
+
+      &--conference {
+        background: #1a2c47;
+        color: #9ec5ff;
+        border-color: #2d4c7a;
+      }
+
+      &--preprint {
+        background: #382c10;
+        color: #f2c66f;
+        border-color: #5f4a1b;
+      }
+    }
+
+    /* Figures keep their white backing: most are drawn for a white page. */
+    .pub-card__figure,
+    .pub-figure {
+      border-radius: $border-radius;
+    }
+
+    .pub-cite {
+      border-top-color: $dark-border;
+    }
+
+    .pub-bibtex {
+      border-color: $dark-border;
+    }
+
+    .pub-bibtex__bar {
+      background: $dark-surface-raised;
+      border-bottom-color: $dark-border;
+    }
+
+    .pub-bibtex__copy {
+      color: $dark-text;
+      background: $dark-surface;
+      border-color: $dark-border-strong;
+
+      &:hover {
+        background: $dark-border;
+      }
+
+      &:focus-visible {
+        outline-color: $dark-link;
+      }
+    }
+
+    .pub-bibtex__code {
+      background: $dark-surface;
+    }
+  }
+}
