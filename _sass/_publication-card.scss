@@ -14,7 +14,7 @@
 
 .pub-toolbar__count {
   margin: 0;
-  color: mix(#fff, $text-color, 25%);
+  color: mix(#000, $gray, 10%);
 }
 
 .pub-sort {
@@ -69,7 +69,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: mix(#fff, $text-color, 40%);
+  color: mix(#000, $gray, 15%);
   background: mix(#fff, $border-color, 55%);
   border-top: 1px solid $border-color;
   border-bottom: 1px solid $border-color;
@@ -181,7 +181,7 @@
   flex-shrink: 0;
   font-family: $sans-serif-narrow;
   font-size: $type-size-6;
-  color: mix(#fff, $text-color, 35%);
+  color: mix(#000, $gray, 10%);
 }
 
 .pub-badge {
