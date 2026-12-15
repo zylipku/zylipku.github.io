@@ -331,6 +331,7 @@
    ========================================================================== */
 
 .pub-cite {
+  clear: both; /* the page content above it is floated */
   margin: 2em 0 1.5em;
   padding-top: 1.25em;
   border-top: 1px solid $border-color;
