@@ -1,0 +1,51 @@
+{% comment %}
+  The links of the current `post` (journal, conference, preprint servers), one
+  `<a class="pub-card__link">` each. Shared by the publication card on the
+  overview page and the header of the paper's own page, so both always show the
+  same links, labels and icons.
+
+  Expects `post` and `pub_type` (see publication-type.html). Emits only the
+  links: the caller provides the wrapper.
+{% endcomment %}
+{% assign journal_url = post.journalurl | default: "" | strip %}
+{% assign conference_url = post.conferenceurl | default: "" | strip %}
+{% assign preprint_url = post.preprinturl | default: "" | strip %}
+{% assign biorxiv_url = post.biorxivurl | default: "" | strip %}
+{% assign paper_url = post.paperurl | default: "" | strip %}
+{% if paper_url != "" %}
+  {% assign paper_url_lower = paper_url | downcase %}
+  {% if pub_type == "preprint" or paper_url_lower contains "arxiv.org/" or paper_url_lower contains "biorxiv.org/" or paper_url_lower contains "medrxiv.org/" or paper_url_lower contains "ssrn.com/" %}
+    {% if preprint_url == "" %}{% assign preprint_url = paper_url %}{% endif %}
+  {% elsif journal_url == "" and conference_url == "" %}
+    {% assign journal_url = paper_url %}
+  {% endif %}
+{% endif %}
+{% if journal_url != "" %}
+  <a class="pub-card__link pub-card__link--journal" href="{{ journal_url | escape }}" target="_blank" rel="noopener">
+    <i class="fas fa-external-link-alt" aria-hidden="true"></i>Journal
+  </a>
+{% endif %}
+{% if conference_url != "" %}
+  <a class="pub-card__link pub-card__link--conference" href="{{ conference_url | escape }}" target="_blank" rel="noopener">
+    <i class="fas fa-external-link-alt" aria-hidden="true"></i>Conference
+  </a>
+{% endif %}
+{% if preprint_url != "" and preprint_url != biorxiv_url %}
+  {% assign preprint_label = "Preprint" %}
+  {% assign preprint_url_lower = preprint_url | downcase %}
+  {% if preprint_url_lower contains "arxiv.org/" %}
+    {% assign preprint_label = "arXiv" %}
+  {% elsif preprint_url_lower contains "biorxiv.org/" %}
+    {% assign preprint_label = "bioRxiv" %}
+  {% elsif preprint_url_lower contains "medrxiv.org/" %}
+    {% assign preprint_label = "medRxiv" %}
+  {% endif %}
+  <a class="pub-card__link" href="{{ preprint_url | escape }}" target="_blank" rel="noopener">
+    <i class="fas fa-file-pdf" aria-hidden="true"></i>{{ preprint_label }}
+  </a>
+{% endif %}
+{% if biorxiv_url != "" %}
+  <a class="pub-card__link" href="{{ biorxiv_url | escape }}" target="_blank" rel="noopener">
+    <i class="fas fa-file-pdf" aria-hidden="true"></i>bioRxiv
+  </a>
+{% endif %}

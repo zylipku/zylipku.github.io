@@ -280,6 +280,27 @@
   }
 }
 
+/* Detail-page links
+   ========================================================================== */
+
+/* The same links as on the card (publication-links.html), laid out in a row
+   under the venue line of the paper's own page. */
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.25em;
+  margin: 0 0 1.3em;
+
+  /* Sit close to the venue line when there is one. */
+  p + & {
+    margin-top: -0.75em;
+  }
+
+  .pub-card__link {
+    font-size: 0.875em;
+  }
+}
+
 /* Detail-page figures
    ========================================================================== */
 
