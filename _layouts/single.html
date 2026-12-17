@@ -45,6 +45,17 @@ layout: default
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}
 
+        {% comment %}The same journal / conference / preprint links as on the paper's card in the publication list.{% endcomment %}
+        {% if page.collection == 'publications' %}
+          {% assign post = page %}
+          {% include publication-type.html %}
+          {% capture pub_links %}{% include publication-links.html %}{% endcapture %}
+          {% assign pub_links = pub_links | strip %}
+          {% if pub_links != "" %}
+            <p class="pub-links">{{ pub_links }}</p>
+          {% endif %}
+        {% endif %}
+
         </header>
       {% endunless %}
 
